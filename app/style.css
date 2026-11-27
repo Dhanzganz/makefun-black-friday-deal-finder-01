@@ -1,0 +1,210 @@
+/* DealHawk — original design. System fonts only, no external loads. */
+
+:root {
+  --ink: #14181f;
+  --muted: #5b6472;
+  --line: #e3e6ea;
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --navy: #101c33;
+  --navy2: #1b2f52;
+  --amber: #f5a623;
+  --amber-ink: #7a4d00;
+  --green: #0e7a3d;
+  --green-bg: #e2f4e8;
+  --red: #b3261e;
+  --blue: #1450a0;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.45;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--blue); }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 70%, #274b7a 100%);
+  color: #fff;
+  padding: 44px 0 30px;
+  border-bottom: 5px solid var(--amber);
+}
+.kicker {
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: 12px;
+  color: var(--amber);
+  font-weight: 700;
+}
+.hero h1 {
+  margin: 0;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.hero h1 span { color: var(--amber); }
+.tagline { margin: 12px 0 20px; font-size: 18px; color: #cfd8e6; max-width: 640px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; }
+.stat {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 10px 16px;
+  min-width: 120px;
+}
+.stat b { display: block; font-size: 26px; line-height: 1.1; color: #fff; }
+.stat span { font-size: 12px; color: #b9c4d6; }
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 12px;
+}
+.controls input[type="search"] {
+  flex: 2 1 260px;
+  padding: 11px 14px;
+  font-size: 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+}
+.controls select, .controls button {
+  padding: 11px 12px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+}
+.controls button { cursor: pointer; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.chip {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.count { color: var(--muted); font-size: 13px; margin: 8px 0 14px; }
+
+/* Deal grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.store {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef1f5;
+  color: var(--navy);
+}
+.verdict { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+.v-lowest { background: #ffe08a; color: var(--amber-ink); }
+.v-great { background: var(--green-bg); color: var(--green); }
+.v-good { background: #e3ecf9; color: var(--blue); }
+.v-modest { background: #f0f0f0; color: var(--muted); }
+.card-name { margin: 0; font-size: 17px; line-height: 1.3; }
+.card-name a { color: var(--ink); text-decoration: none; }
+.card-name a:hover { text-decoration: underline; }
+.card-cat { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.card-prices { display: flex; align-items: baseline; gap: 10px; }
+.sale { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+.was { color: var(--muted); text-decoration: line-through; font-size: 15px; }
+.off {
+  background: var(--red);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.card-save { font-size: 14px; font-weight: 700; color: var(--green); }
+.card-evidence { margin: 0; font-size: 14px; color: #333a45; }
+.card-meta { font-size: 12px; color: var(--muted); }
+.shop {
+  margin-top: auto;
+  display: inline-block;
+  text-align: center;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 700;
+  padding: 11px 14px;
+  border-radius: 9px;
+  text-decoration: none;
+}
+.shop:hover { background: var(--navy2); }
+.empty { font-size: 16px; color: var(--muted); padding: 30px 0; }
+
+/* Compare + method */
+.compare-sec { margin-top: 40px; }
+.compare-sec h2, .method h2 { font-size: 24px; margin: 0 0 6px; }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.cmp-block {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.cmp-block h3 { margin: 0 0 10px; font-size: 17px; }
+table.compare { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.compare th, table.compare td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+table.compare tr.best td { font-weight: 800; color: var(--green); }
+.cmp-note { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+
+.method { margin: 40px 0 10px; }
+.method ol { padding-left: 22px; }
+.method li { margin-bottom: 8px; }
+.fine { font-size: 13px; color: var(--muted); }
+
+/* Detail page */
+.back { margin: 22px 0 0; }
+.detail {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  margin: 14px 0 30px;
+}
+.detail h2 { margin: 6px 0 4px; font-size: 28px; line-height: 1.2; }
+.detail h3 { margin: 22px 0 6px; font-size: 17px; }
+.detail p { margin: 6px 0; }
+.detail-prices { display: flex; align-items: baseline; gap: 12px; margin-top: 12px; }
+.sale.big { font-size: 40px; }
+.was.big { font-size: 19px; }
+.off.big { font-size: 15px; }
+.detail-save { font-weight: 700; color: var(--green); }
+.big-shop { margin-top: 20px; font-size: 16px; }
+
+footer { padding: 26px 0 34px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 560px) {
+  .hero h1 { font-size: 40px; }
+  .tagline { font-size: 16px; }
+  .stat { min-width: 0; flex: 1 1 40%; }
+  .sale { font-size: 26px; }
+  .detail { padding: 18px; }
+}
